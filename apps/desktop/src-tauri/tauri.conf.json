@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Voix Preview",
+  "version": "0.1.0",
+  "identifier": "com.appdoublage.voix.preview",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "Voix — Prévisualisation", "width": 1360, "height": 900, "minWidth": 800, "minHeight": 600 }],
+    "security": { "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "shortDescription": "Prévisualisation de l'interface de doublage",
+    "longDescription": "Prévisualisation de l'interface. Le doublage, la capture et les modèles ne sont pas encore connectés."
+  }
+}

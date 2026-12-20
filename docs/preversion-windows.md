@@ -1,0 +1,7 @@
+# Préversion Windows — état et installation
+
+Cette préversion est une **interface de démonstration**, pas une première version de doublage fonctionnel. Elle ne capture ni ne traduit de vidéo, ne synthétise pas de voix et n'embarque pas les modèles ou le serveur expérimental. Les réglages sont enregistrés localement mais ne modifient pas encore l'audio. Les spikes d'audio et de transcription sont séparés ; leur fonctionnement réel, leur sécurité et leurs performances sur Windows restent à tester.
+
+Le workflow GitHub Actions `Windows — préversion et tests` construit un installateur NSIS sur Windows et le conserve comme artefact `voix-preview-windows-unsigned` si la compilation réussit. Dans GitHub, ouvrir l'exécution réussie de ce workflow, télécharger l'artefact, puis décompresser l'installateur. L'installateur n'est pas signé : Windows peut afficher un avertissement de réputation. Ne télécharger que l'artefact produit par ce dépôt après vérification de sa provenance. WebView2 doit être disponible sur Windows 11.
+
+Cette préversion n'est pas publiée comme GitHub Release et ne remplace pas une validation du produit complet. Avant une version utilisable : connexion authentifiée extension ↔ application, empaquetage et supervision du moteur, modèles locaux et licences, transcription en flux mesurée, traduction et synthèse, gestion de latence, routage audio sûr, validation sur Windows/Chrome/Edge, tests de stabilité et sécurité, ainsi que signature et distribution des binaires.

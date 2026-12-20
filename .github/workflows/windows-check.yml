@@ -1,0 +1,39 @@
+name: Windows — préversion et tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Installer les dépendances de l’interface
+        working-directory: apps/desktop
+        run: npm ci
+      - name: Installer les dépendances des tests
+        run: python -m pip install -r scripts/spike-a/requirements.txt "numpy>=1.24,<3"
+      - name: Tester le serveur local
+        run: python -m unittest discover -s scripts/spike-a/tests -v
+      - name: Tester le moteur (modèle simulé)
+        run: python -m unittest discover -s engine/tests -v
+      - name: Compiler la prévisualisation Windows
+        working-directory: apps/desktop
+        run: npm run tauri -- build --bundles nsis
+      - name: Conserver l’installateur Windows de prévisualisation
+        uses: actions/upload-artifact@v4
+        with:
+          name: voix-preview-windows-unsigned
+          path: apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error

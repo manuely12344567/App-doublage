@@ -1,0 +1,2 @@
+# faster-whisper includes CTranslate2 and NumPy. Model files are separate.
+faster-whisper>=1.1,<2
