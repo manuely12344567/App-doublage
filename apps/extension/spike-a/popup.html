@@ -1,6 +1,10 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>body{font:14px system-ui;width:310px;padding:12px}label{display:block;margin:10px 0}input{width:100%;box-sizing:border-box}button{margin-right:6px}#status{white-space:pre-wrap}</style></head><body>
-<h1>Spike A</h1><p>Ouvrez cette fenêtre depuis l’onglet à capturer. Utilisez un casque et un volume faible.</p>
-<label>Port local <input id="port" type="number" value="8765" min="1024" max="65535"></label>
-<label>Jeton du serveur <input id="token" type="password" autocomplete="off"></label>
-<button id="start">Démarrer</button><button id="stop">Arrêter</button><p id="status" role="status"></p>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="popup.css"><title>Voix — test Edge</title></head><body>
+<header><div class="logo" aria-hidden="true">▮▮▮</div><div><strong>voix<span>.</span></strong><small>EXTENSION POUR EDGE</small></div><span class="badge">TEST</span></header>
+<main><div class="eyebrow">CAPTURE D’ONGLET · SPIKE A</div><h1>Testons votre écoute.</h1><p>Ouvrez cette extension depuis l’onglet vidéo à tester. Le son sera renvoyé avec un léger retard.</p>
+<div class="notice"><span aria-hidden="true">ⓘ</span><p><b>Prototype de capture uniquement</b><br>Il ne traduit pas encore. Un serveur de test local doit être démarré sur votre PC.</p></div>
+<label for="port">Port du serveur local</label><input id="port" type="number" value="8765" min="1024" max="65535" inputmode="numeric">
+<label for="token">Jeton de connexion</label><input id="token" type="password" autocomplete="off" placeholder="Jeton affiché dans le terminal">
+<div class="buttons"><button class="primary" id="start">Démarrer le test</button><button class="secondary" id="stop">Arrêter</button></div><p id="status" role="status" aria-live="polite"></p>
+</main><footer><span class="dot"></span> Connexion locale uniquement <span>·</span> Utilisez un casque</footer>
 <script src="popup.js"></script></body></html>

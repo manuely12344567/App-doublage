@@ -1,4 +1,5 @@
 async function offscreen() {
+  if (!chrome.offscreen?.createDocument || !chrome.offscreen?.hasDocument) throw new Error('Cette version du navigateur ne prend pas en charge le document offscreen requis. Mettez Edge à jour.');
   if (!(await chrome.offscreen.hasDocument())) {
     await chrome.offscreen.createDocument({url: 'offscreen.html', reasons: ['USER_MEDIA'], justification: 'Capturer et mesurer le flux audio de l’onglet choisi.'});
   }

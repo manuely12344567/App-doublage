@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Doublage - Spike capture audio",
+  "name": "Voix — Test de capture Edge",
   "version": "0.1.0",
-  "description": "Test local de capture d'onglet et d'écho audio.",
+  "description": "Prototype : test local de capture d’onglet, sans doublage.",
   "permissions": ["tabCapture", "offscreen"],
   "background": {"service_worker": "worker.js"},
   "action": {"default_popup": "popup.html"}

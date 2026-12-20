@@ -37,3 +37,16 @@ jobs:
           name: voix-preview-windows-unsigned
           path: apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe
           if-no-files-found: error
+      - name: Préparer le prototype d’extension Edge
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path edge-spike/extension, edge-spike/serveur | Out-Null
+          Copy-Item -Path apps/extension/spike-a/* -Destination edge-spike/extension -Recurse
+          Copy-Item scripts/spike-a/server.py, scripts/spike-a/requirements.txt -Destination edge-spike/serveur
+          Copy-Item docs/extension-edge.md -Destination edge-spike/LISEZ-MOI.md
+      - name: Conserver le prototype Edge
+        uses: actions/upload-artifact@v4
+        with:
+          name: voix-edge-capture-test
+          path: edge-spike/
+          if-no-files-found: error
